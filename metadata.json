@@ -1,0 +1,6 @@
+{
+  "name": "DRONE GRID — Guerra de Drones",
+  "description": "Videojuego de estrategia naval futurista por turnos con escuadrones de drones, habilidades tácticas, gestión de energía e inteligencia artificial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

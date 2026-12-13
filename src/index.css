@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --bg-void: #050B14;
+    --color-player: #00E5FF;
+    --color-enemy: #FF405C;
+    --color-positive: #00FFA3;
+    --color-warning: #FFB800;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-void);
+    color: #E6F4FF;
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Holographic perspective grid & tactical animations */
+@keyframes holo-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 48px;
+  }
+}
+
+@keyframes drone-hover {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scanline-pass {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+@keyframes impact-burst {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes glitch-flicker {
+  0%, 96%, 100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  97% {
+    opacity: 0.85;
+    transform: translateX(-2px);
+  }
+  98% {
+    opacity: 0.92;
+    transform: translateX(2px);
+  }
+}
+
+.animate-holo-drift {
+  animation: holo-drift 4s linear infinite;
+}
+
+.animate-drone-hover {
+  animation: drone-hover 4.5s ease-in-out infinite;
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 5s linear infinite;
+}
+
+.animate-scanline {
+  animation: scanline-pass 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-impact-burst {
+  animation: impact-burst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-glitch {
+  animation: glitch-flicker 7s infinite;
+}
+
+/* Reduced motion support via media query or explicit user preference class */
+@media (prefers-reduced-motion: reduce) {
+  .animate-holo-drift,
+  .animate-drone-hover,
+  .animate-radar-sweep,
+  .animate-scanline,
+  .animate-impact-burst,
+  .animate-glitch {
+    animation: none !important;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Custom subtle scrollbars for event logs */
+.tactical-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tactical-scroll::-webkit-scrollbar-track {
+  background: rgba(5, 11, 20, 0.6);
+}
+
+.tactical-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.25);
+  border-radius: 3px;
+}
+
+.tactical-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.45);
+}
